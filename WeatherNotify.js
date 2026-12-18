@@ -8,7 +8,7 @@
     lon=120.61        经度 (默认 120.61)
     icon=cloud.sun    SF Symbol 图标
     color=#38BDF8     图标颜色
-  每天 07:00 定时推送通知 (cronexp "0 7 * * *")
+  每天 07:00、12:00、18:00 各推送一次 (cronexp "0 7,12,18 * * *"), 标题带早上 / 中午 / 晚上区分
 */
 
 const DEFAULT_LAT = "30.68";
@@ -172,6 +172,10 @@ $httpClient.get({ url: FORECAST_URL, timeout: HTTP_TIMEOUT }, (error, response, 
     const d = new Date();
     const dateStr = (d.getMonth() + 1) + "月" + d.getDate() + "日 " + week[d.getDay()];
 
+    // 按推送时段打标签, 07:00 早上 / 12:00 中午 / 18:00 晚上
+    const hour = Number(String(cur.time || "").slice(11, 13));
+    const daypart = hour < 11 ? "早上" : hour < 15 ? "中午" : "晚上";
+
     // 空气质量: 再查一次, 只补一行, 失败也不影响主推送
     $httpClient.get({ url: AQI_URL, timeout: HTTP_TIMEOUT }, (_e2, _r2, data2) => {
       try {
@@ -181,7 +185,7 @@ $httpClient.get({ url: FORECAST_URL, timeout: HTTP_TIMEOUT }, (error, response, 
           lines.push("😷 空气 " + a.us_aqi + " · " + aqiLevel(a.us_aqi) + "　·　PM2.5 " + round1(a.pm2_5) + " · PM10 " + round1(a.pm10));
         }
       } catch (_) {}
-      $notification.post(TITLE + " · " + dateStr, "", lines.join("\n"));
+      $notification.post(TITLE + " · " + dateStr + " " + daypart, "", lines.join("\n"));
       $done();
     });
     return;
