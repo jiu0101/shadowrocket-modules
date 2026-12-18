@@ -1,0 +1,9 @@
+#!name=🌦 出门天气（通知推送版）
+#!desc=通知推送版, 每天 07:00 推送今日天气、体感、出门指数与未来几小时, Open-Meteo 数据, Surge / Shadowrocket 通用
+#!category=通知推送
+#!author=Muse
+
+# 每天 07:00 定时推送, 位置默认截图里的 30.68, 120.61, 可在 argument 里改 lat / lon。
+
+[Script]
+出门天气通知 = type=cron,cronexp="0 7 * * *",wake-system=1,timeout=30,script-path=https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/WeatherNotify.js,argument=icon=cloud.sun&color=#38BDF8

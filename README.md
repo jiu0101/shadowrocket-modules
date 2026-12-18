@@ -2,7 +2,7 @@
 
 小火箭（Shadowrocket）通知推送模块库。Surge 的面板模块放在 [surge-pane1](https://github.com/jiu0101/surge-pane1)，这里只放小火箭用的通知推送版。
 
-所有模块每天 08:00 定时推送一条通知，Surge / Shadowrocket 通用。原 Surge 面板文件不动。
+所有模块每天定时推送一条通知，Surge / Shadowrocket 通用。除出门天气为每天 07:00 外，其余模块均为每天 08:00。原 Surge 面板文件不动。
 
 ## 模块列表
 
@@ -13,6 +13,7 @@
 | 摸鱼日历（通知推送版） | 每天 08:00 推送离下班（默认 18:00）、离周末还有多久 | https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/FishNotify.sgmodule |
 | 美股行情（通知推送版） | 每天 08:00 推送 14 只美股现价和涨跌幅，东财延时行情约 15 分钟延迟 | https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/StockNotify.sgmodule |
 | GLaDOS 流量到期（通知推送版） | 每天 08:00 推送 GLaDOS 剩余天数、到期日期和今日已用流量 | https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/GladosStatusNotify.sgmodule |
+| 出门天气（通知推送版） | 每天 07:00 推送今日天气、体感、出门指数与未来几小时，Open-Meteo 数据 | https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/WeatherNotify.sgmodule |
 
 ## 使用说明
 
