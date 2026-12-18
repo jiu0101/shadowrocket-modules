@@ -1,0 +1,17 @@
+#!name=𝕏 X 去广告
+#!desc=X (Twitter) 去广告, 删时间线里的推广帖、推广模块与推广趋势, 网页版 x.com 生效; X App 有证书锁定, App 内可能不生效, Surge / Shadowrocket 通用
+#!category=去广告
+#!author=Muse
+
+# 拦截 api.twitter.com / api.x.com 的时间线接口, 按 promotedMetadata 与
+# promoted- 前缀的 entryId 过滤推广, 不动 cursor 与分页, 无限滚动正常。
+# 注意: X App 对这两个域名做了证书锁定, 会拒绝代理证书。
+# 如果装完 App 刷不出来或广告还在, 就是证书锁定, 关掉本模块即可恢复。
+# 前置: 需开启 HTTPS 解密并信任证书。
+
+[Script]
+X 去广告 = type=http-response,pattern=^https?://(api\.twitter\.com|api\.x\.com)/(graphql|2/timeline)/,requires-body=1,script-path=https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/XNoAds.js
+X 去广告请求 = type=http-request,pattern=^https?://(api\.twitter\.com|api\.x\.com)/graphql/,requires-body=1,script-path=https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/XNoAds.js
+
+[MITM]
+hostname = api.twitter.com, api.x.com

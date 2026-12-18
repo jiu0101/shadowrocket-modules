@@ -17,6 +17,12 @@
 | 出门天气（通知推送版） | 每天 07:00、12:00、18:00 各推送一次今日天气、体感、出门指数与未来几小时，Open-Meteo 数据 | https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/WeatherNotify.sgmodule |
 | 节点 IP 检测（通知推送版） | 每天 08:00 检测当前代理出口 IP 的归属地、运营商、类型与风险，并抽查 ChatGPT / Netflix / Disney+ 解锁，也可手动运行随时测当前节点 | https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/IpCheck.sgmodule |
 
+## 其他模块
+
+| 模块 | 内容 | 安装链接 |
+| --- | --- | --- |
+| X 去广告 | 删 X 时间线里的推广帖、推广模块与推广趋势，网页版 x.com 生效；X App 有证书锁定，App 内可能不生效 | https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/XNoAds.sgmodule |
+
 ## 使用说明
 
 - GLaDOS 流量到期通知版需要先装 GLaDOS 自动签到模块并登录抓过凭据，才能读到数据；凭据只存在手机本地，不上传 GitHub。
