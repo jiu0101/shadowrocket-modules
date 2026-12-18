@@ -1,0 +1,20 @@
+# shadowrocket-modules
+
+小火箭（Shadowrocket）通知推送模块库。Surge 的面板模块放在 [surge-pane1](https://github.com/jiu0101/surge-pane1)，这里只放小火箭用的通知推送版。
+
+所有模块每天 08:00 定时推送一条通知，Surge / Shadowrocket 通用。原 Surge 面板文件不动。
+
+## 模块列表
+
+| 模块 | 内容 | 安装链接 |
+| --- | --- | --- |
+| 双鱼座今日运势（通知推送版） | 每天 08:00 推送双鱼座运势、星级与幸运色/数字 | https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/PiscesNotify.sgmodule |
+| 节假日倒计时（通知推送版） | 每天 08:00 推送最近 5 个节假日倒计时，纯本地计算 | https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/HolidayNotify.sgmodule |
+| 摸鱼日历（通知推送版） | 每天 08:00 推送离下班（默认 18:00）、离周末还有多久 | https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/FishNotify.sgmodule |
+| 美股行情（通知推送版） | 每天 08:00 推送 14 只美股现价和涨跌幅，东财延时行情约 15 分钟延迟 | https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/StockNotify.sgmodule |
+| GLaDOS 流量到期（通知推送版） | 每天 08:00 推送 GLaDOS 剩余天数、到期日期和今日已用流量 | https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/GladosStatusNotify.sgmodule |
+
+## 使用说明
+
+- GLaDOS 流量到期通知版需要先装 GLaDOS 自动签到模块并登录抓过凭据，才能读到数据；凭据只存在手机本地，不上传 GitHub。
+- 在 Surge / Shadowrocket 里用上面对应的 `.sgmodule` 安装链接安装模块即可。

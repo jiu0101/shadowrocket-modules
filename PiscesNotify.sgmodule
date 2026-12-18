@@ -1,0 +1,10 @@
+#!name=♓ 双鱼座今日运势（通知推送版）
+#!desc=通知推送版, 每天 08:00 推送双鱼座运势、星级与幸运色/数字, Surge / Shadowrocket 通用
+#!category=通知推送
+#!author=Muse
+
+# 每天 08:00 定时推送, 不再是 Surge 首页 Panel。
+# 原面板 PiscesPanel.js / PiscesPanel.sgmodule 不动。
+
+[Script]
+双鱼座今日运势通知 = type=cron,cronexp="0 8 * * *",wake-system=1,timeout=30,script-path=https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/PiscesNotify.js,argument=icon=moon.stars&color=#7C8CF8

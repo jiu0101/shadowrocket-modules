@@ -1,0 +1,11 @@
+#!name=📅 节假日倒计时（通知推送版）
+#!desc=通知推送版, 每天 08:00 推送最近 5 个节假日倒计时, 纯本地计算不联网, Surge / Shadowrocket 通用
+#!category=通知推送
+#!author=Muse
+
+# 每天 08:00 定时推送, 不再是 Surge 首页 Panel。
+# 2027 年假期按国务院办公厅通知 (国办发明电〔2026〕10 号)。
+# 原面板 HolidayPanel.js / HolidayPanel.sgmodule 不动。
+
+[Script]
+节假日倒计时通知 = type=cron,cronexp="0 8 * * *",wake-system=1,timeout=30,script-path=https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/HolidayNotify.js,argument=icon=calendar&color=#F59E0B

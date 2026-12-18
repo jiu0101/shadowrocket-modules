@@ -1,0 +1,14 @@
+#!name=🚀 GLaDOS 流量到期（通知推送版）
+#!desc=通知推送版, 每天 08:00 推送 GLaDOS 剩余天数、到期日期和今日已用流量, 用签到模块抓到的 Cookie, 不上传 GitHub, Surge / Shadowrocket 通用
+#!category=通知推送
+#!author=Muse
+
+# 每天 08:00 定时推送, 不再是 Surge 首页 Panel。
+# 先装 GLaDOS 自动签到模块并登录抓过凭据, 这个通知版才能读到数据。
+# 原面板 GladosStatusPanel.js / GladosStatusPanel.sgmodule 不动。
+
+[Script]
+GLaDOS流量到期通知 = type=cron,cronexp="0 8 * * *",wake-system=1,timeout=30,script-path=https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/GladosStatusNotify.js,argument=icon=antenna.radiowaves.left.and.right&color=#8B5CF6
+
+[MITM]
+hostname = %APPEND% glados.rocks, glados.network, glados.one, glados.space, glados.cloud, glados.vip, glados-facility.com

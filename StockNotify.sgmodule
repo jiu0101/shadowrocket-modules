@@ -1,0 +1,11 @@
+#!name=📈 美股行情（通知推送版）
+#!desc=通知推送版, 每天 08:00 推送 QQQM、VOO、美光、博通、甲骨文、英伟达、台积电、诺基亚、可口可乐、微软、谷歌、苹果、特斯拉、Meta 的现价和涨跌幅; 数据源为东财延时行情, 约 15 分钟延迟, Surge / Shadowrocket 通用
+#!category=通知推送
+#!author=Muse
+
+# 每天 08:00 定时推送, 不再是 Surge 首页 Panel。
+# 数据源: 东财 push2 批量接口, 免 key。盘后显示当日收盘涨跌。
+# 原面板 StockPanel.js / StockPanel.sgmodule 不动。
+
+[Script]
+美股行情通知 = type=cron,cronexp="0 8 * * *",wake-system=1,timeout=30,script-path=https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/StockNotify.js,argument=icon=chart.line.uptrend.xyaxis&color=#10B981
