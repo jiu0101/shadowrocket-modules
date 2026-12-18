@@ -14,6 +14,7 @@
 | 美股行情（通知推送版） | 每天 08:00 推送 14 只美股现价和涨跌幅，东财延时行情约 15 分钟延迟 | https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/StockNotify.sgmodule |
 | GLaDOS 流量到期（通知推送版） | 每天 08:00 推送 GLaDOS 剩余天数、到期日期和今日已用流量 | https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/GladosStatusNotify.sgmodule |
 | 出门天气（通知推送版） | 每天 07:00 推送今日天气、体感、出门指数与未来几小时，Open-Meteo 数据 | https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/WeatherNotify.sgmodule |
+| 节点 IP 检测（通知推送版） | 每天 08:00 检测当前代理出口 IP 的归属地、运营商、类型与风险，并抽查 ChatGPT / Netflix / Disney+ 解锁，也可手动运行随时测当前节点 | https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/IpCheck.sgmodule |
 
 ## 使用说明
 
