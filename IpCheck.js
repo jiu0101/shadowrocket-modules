@@ -1,8 +1,10 @@
 /*
   节点 IP 检测 · 通知推送版 (Surge / Shadowrocket 通用 cron)
-  检测当前代理出口 IP: 归属地、运营商、IP 类型、风险提示,
+  检测当前代理出口 IP: 归属地、运营商、IP 类型、风险分,
   并抽查 ChatGPT / Netflix / Disney+ / YouTube 能不能打开。
-  数据源: ip-api.com (免费, 无需 key, http 明文是免费版要求),
+  数据源: IPPure 我的 IP 信息 API (免费, 无需 Key, https://my.ippure.com/v1/info),
+  返回 fraudScore (0-100, 越低越纯净)、isResidential (住宅/机房)、isBroadcast (原生/广播)。
+  风险分档: 0-15 极度纯净 / 16-25 纯净 / 26-40 中性 / 41-50 轻度风险 / 51-70 中度风险 / 71-100 极度风险。
   解锁抽查直接请求四家官网, 只看 HTTP 状态, 不登录。
   参数(argument, 都可省略, 用 & 连接):
     icon=magnifyingglass  SF Symbol 图标
@@ -12,6 +14,7 @@
   注意: 检测的是脚本请求的出口, 请确认已开启代理且全局路由为“配置”。
   如果结果里国家是中国、运营商是国内宽带, 说明这次请求走了直连,
   不是节点的 IP, 请检查分流后再跑一次。
+  注: IPPure 接口尚处测试阶段, 字段可能变动; IPv6 不计算风险分。
 */
 
 const TITLE = "🔍 节点 IP 检测";
@@ -24,7 +27,17 @@ const params = parseArgs(typeof $argument === "string" ? $argument : "");
 const ICON = params.icon || "magnifyingglass";
 const COLOR = params.color || "#22C55E";
 
-const IP_API = "http://ip-api.com/json/?fields=status,message,country,countryCode,regionName,city,isp,org,as,query,hosting,proxy,mobile";
+const IP_API = "https://my.ippure.com/v1/info";
+
+function fraudLabel(score) {
+  if (score == null || isNaN(score)) return "未知";
+  if (score <= 15) return "极度纯净";
+  if (score <= 25) return "纯净";
+  if (score <= 40) return "中性";
+  if (score <= 50) return "轻度风险";
+  if (score <= 70) return "中度风险";
+  return "极度风险";
+}
 
 const CHECKS = [
   { name: "ChatGPT", url: "https://chatgpt.com/" },
@@ -65,25 +78,23 @@ function checkOne(c, done) {
 $httpClient.get({ url: IP_API, timeout: HTTP_TIMEOUT }, (error, response, data) => {
   try {
     if (error) return fail("请求失败: " + error);
-    if (!response || response.status !== 200) return fail("ip-api 返回 HTTP " + (response && response.status));
+    if (!response || response.status !== 200) return fail("IPPure 返回 HTTP " + (response && response.status));
 
     let j;
     try { j = JSON.parse(data); } catch (_) {}
-    if (!j || j.status !== "success" || !j.query) return fail("ip-api 返回的数据无法解析" + (j && j.message ? ": " + j.message : ""));
+    if (!j || !j.ip) return fail("IPPure 返回的数据无法解析");
 
     const lines = [];
-    lines.push("🌐 IP: " + j.query);
-    lines.push("📍 " + (j.country || "—") + " · " + (j.regionName || "") + " " + (j.city || "") + " (" + (j.countryCode || "—") + ")");
-    lines.push("🏢 " + (j.isp || "—") + (j.as ? "　" + j.as : ""));
+    lines.push("🌐 IP: " + j.ip);
+    lines.push("📍 " + (j.country || "—") + " · " + (j.region || "") + " " + (j.city || "") + " (" + (j.countryCode || "—") + ")");
+    lines.push("🏢 " + (j.asOrganization || "—") + (j.asn != null ? "　AS" + j.asn : ""));
 
-    // IP 类型
-    let type, risk, riskWhy;
-    if (j.proxy) { type = "代理 IP（被标记为代理）"; risk = "高"; riskWhy = "IP 被标记为代理"; }
-    else if (j.hosting) { type = "机房 IP"; risk = "中"; riskWhy = "机房 IP，部分站点会弹验证"; }
-    else if (j.mobile) { type = "移动网络 IP"; risk = "低"; riskWhy = "移动网络 IP 一般较干净"; }
-    else { type = "住宅 / 原生 IP（可能）"; risk = "低"; riskWhy = "非机房、非代理"; }
-    lines.push("🧬 类型: " + type);
-    lines.push("🛡️ 风险: " + risk + "（" + riskWhy + "）");
+    // IP 类型: 住宅 / 机房, 来源: 原生 / 广播, 风险分: fraudScore 0-100 越低越纯净
+    const type = j.isResidential === true ? "住宅 IP" : "机房 IP";
+    const source = j.isBroadcast === true ? "广播 IP" : "原生 IP";
+    const score = j.fraudScore;
+    lines.push("🧬 类型: " + type + " · " + source);
+    lines.push("🛡️ 风险分: " + (score == null ? "— (IPv6 无评分)" : score + "（" + fraudLabel(score) + "）"));
 
     if (j.countryCode === "CN") {
       lines.push("⚠️ 当前是直连真实 IP（国内），没走代理，上面不是节点的检测结果");
@@ -102,11 +113,10 @@ $httpClient.get({ url: IP_API, timeout: HTTP_TIMEOUT }, (error, response, data) 
             return order.indexOf(a.split(" ")[0]) - order.indexOf(b.split(" ")[0]);
           });
           lines.push("🔓 解锁: " + results.join("　"));
-          // ChatGPT 被 403 就把风险抬到高
+          // ChatGPT 被 403 就提示换节点
           if (results.some((r) => r.indexOf("ChatGPT ❌") === 0)) {
             lines.push("⚠️ ChatGPT 打不开，这个节点 IP 可能已被风控，换节点再试");
           }
-          lines.push("💡 精确欺诈分: 复制上面 IP 去 scamalytics.com 查");
           const d = new Date();
           const dateStr = (d.getMonth() + 1) + "月" + d.getDate() + "日 " +
             String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");

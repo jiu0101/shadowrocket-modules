@@ -15,7 +15,7 @@
 | 汇率（通知推送版） | 每天 08:00 推送美元、欧元、日元、港币、英镑、韩元、澳元对人民币汇率与涨跌，欧洲央行参考价 | https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/ExchangeRateNotify.sgmodule |
 | GLaDOS 流量到期（通知推送版） | 每天 08:00 推送 GLaDOS 剩余天数、到期日期和今日已用流量 | https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/GladosStatusNotify.sgmodule |
 | 出门天气（通知推送版） | 每天 07:00、12:00、18:00 各推送一次今日天气、体感、出门指数与未来几小时，Open-Meteo 数据 | https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/WeatherNotify.sgmodule |
-| 节点 IP 检测（通知推送版） | 每天 08:00 检测当前代理出口 IP 的归属地、运营商、类型与风险，并抽查 ChatGPT / Netflix / Disney+ / YouTube 解锁，也可手动运行随时测当前节点 | https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/IpCheck.sgmodule |
+| 节点 IP 检测（通知推送版） | 每天 08:00 用 IPPure 检测当前代理出口 IP 的风险分、原生/广播、住宅/机房、地区和 ASN，并抽查 ChatGPT / Netflix / Disney+ / YouTube 解锁，也可手动运行随时测当前节点 | https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/IpCheck.sgmodule |
 
 ## 其他模块
 

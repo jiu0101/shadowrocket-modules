@@ -1,5 +1,5 @@
 #!name=🔍 节点 IP 检测（通知推送版）
-#!desc=通知推送版, 每天 08:00 检测当前代理出口 IP 的归属地、运营商、类型与风险, 并抽查 ChatGPT / Netflix / Disney+ / YouTube 解锁, 也可在模块里手动运行随时测当前节点, Surge / Shadowrocket 通用
+#!desc=通知推送版, 每天 08:00 用 IPPure 检测当前代理出口 IP 的风险分、原生/广播、住宅/机房、地区和 ASN, 并抽查 ChatGPT / Netflix / Disney+ / YouTube 解锁, 也可在模块里手动运行随时测当前节点, Surge / Shadowrocket 通用
 #!category=通知推送
 #!author=Muse
 
