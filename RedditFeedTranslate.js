@@ -17,13 +17,6 @@ function finish(body) {
   else $done({});
 }
 
-// 调试用通知（诊断完就删）：脚本跑起来、找到标题、翻译成功/失败都会弹一条
-function debugNotify(title, body) {
-  try {
-    $notification.post(title, '', body || '');
-  } catch (e) {}
-}
-
 function isObject(v) {
   return v !== null && typeof v === 'object' && !Array.isArray(v);
 }
@@ -99,14 +92,12 @@ function main() {
     finish(JSON.stringify(cleaned));
     return;
   }
-  debugNotify('Reddit 脚本已运行', '找到 ' + posts.length + ' 个英文标题');
   var titles = posts.map(function (p) { return p.title; });
   // gtx 只认第一个 q 参数：把标题用换行拼成一次请求，译文按行拆回
   var url = TRANSLATE_URL + '&q=' + encodeURIComponent(titles.join('\n'));
   var timedOut = false;
   var timer = setTimeout(function () {
     timedOut = true;
-    debugNotify('Reddit 翻译超时', '4 秒没返回，显示原文');
     finish(JSON.stringify(cleaned)); // 超时：只返回去广告后的原文
   }, TIMEOUT_MS);
   try {
@@ -115,12 +106,10 @@ function main() {
       clearTimeout(timer);
       try {
         if (error || !respBody) {
-          debugNotify('Reddit 翻译失败', error ? String(error).slice(0, 100) : '空返回');
           finish(JSON.stringify(cleaned));
           return;
         }
         if (response && response.status && response.status !== 200) {
-          debugNotify('Reddit 翻译失败', 'HTTP ' + response.status);
           finish(JSON.stringify(cleaned));
           return;
         }
@@ -141,9 +130,6 @@ function main() {
             var t = lines[i].replace(/^\s+|\s+$/g, '');
             if (t) posts[i].obj.title = t;
           }
-          debugNotify('Reddit 翻译成功', '翻了 ' + lines.length + ' 条标题');
-        } else {
-          debugNotify('Reddit 翻译失败', '行数对不上（' + lines.length + '/' + titles.length + '），显示原文');
         }
       } catch (e2) {
         // 翻译结果解析失败：保持原文
