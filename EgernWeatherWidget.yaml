@@ -1,0 +1,33 @@
+name: "🌦 天气小组件"
+description: "Open-Meteo 数据，无需 Key；支持小/中/大尺寸和锁屏小组件，位置可在模块参数里改"
+author: Muse
+compat_arguments:
+  city: '嘉兴'
+  latitude: '30.68'
+  longitude: '120.61'
+compat_arguments_schema:
+  city:
+    name: 城市
+    description: 小组件上显示的城市名
+    default_value: '嘉兴'
+  latitude:
+    name: 纬度
+    description: 位置纬度，例如 30.68
+    default_value: '30.68'
+  longitude:
+    name: 经度
+    description: 位置经度，例如 120.61
+    default_value: '120.61'
+scriptings:
+- generic:
+    name: weatherwdg
+    script_url: https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/EgernWeatherWidget.js
+    update_interval: 86400
+    timeout: 30
+    env:
+      CITY: '{{{city}}}'
+      LATITUDE: '{{{latitude}}}'
+      LONGITUDE: '{{{longitude}}}'
+widgets:
+- name: weatherwdg
+  script_name: weatherwdg
