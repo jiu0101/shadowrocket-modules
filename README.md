@@ -25,6 +25,7 @@
 | Reddit 去广告 | 过滤推广帖、关 NSFW 提示、自动开启简体中文翻译（JQ 版，QingRex 原版的 Egern 适配版，需 Pro + Egern 自己的证书） | https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/RedditNoAds.sgmodule |
 | 出门天气（Egern 原生版） | 每天 07:00、12:00、18:00 各推送一次今日天气、体感、出门指数与未来几小时，Open-Meteo 数据，Egern 原生 YAML 模块 + ctx API 脚本 | https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/EgernWeatherNotify.yaml |
 | 天气小组件（Egern 原生版） | 桌面 / 锁屏天气小组件，支持小/中/大尺寸，当前天气 + 7 天预报 + 未来 8 小时，Open-Meteo 数据，Egern 原生 YAML 模块 + ctx API 脚本 | https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/EgernWeatherWidget.yaml |
+| 节假日倒计时小组件（Egern 原生版） | 下一个节假日倒计时 + 未来假期列表，纯本地计算不用联网，假期按国务院 2027 年放假安排，Egern 原生 YAML 模块 + ctx API 脚本 | https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/EgernHolidayWidget.yaml |
 
 ## 使用说明
 
