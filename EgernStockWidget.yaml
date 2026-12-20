@@ -1,0 +1,12 @@
+name: "📈 美股走势小组件"
+description: "桌面 / 锁屏小组件，显示 QQQM、VOO、美光、博通、甲骨文、英伟达、台积电、诺基亚、可口可乐、微软、谷歌、苹果、特斯拉、Meta 共 14 只美股的现价、涨跌额和涨跌幅；支持小/中/大尺寸和锁屏小组件，每 15 分钟刷新一次"
+author: Muse
+scriptings:
+- generic:
+    name: stockwdg
+    script_url: https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/EgernStockWidget.js
+    update_interval: 86400
+    timeout: 30
+widgets:
+- name: stockwdg
+  script_name: stockwdg
