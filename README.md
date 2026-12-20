@@ -23,6 +23,7 @@
 | --- | --- | --- |
 | X 去广告 | 删 X 时间线里的推广帖、推广模块与推广趋势，网页版 x.com 生效；X App 有证书锁定，App 内可能不生效 | https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/XNoAds.sgmodule |
 | Reddit 去广告 | 过滤推广帖、关 NSFW 提示、自动开启简体中文翻译（JQ 版，QingRex 原版的 Egern 适配版，需 Pro + Egern 自己的证书） | https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/RedditNoAds.sgmodule |
+| 出门天气（Egern 原生版） | 每天 07:00、12:00、18:00 各推送一次今日天气、体感、出门指数与未来几小时，Open-Meteo 数据，Egern 原生 YAML 模块 + ctx API 脚本 | https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/EgernWeatherNotify.yaml |
 
 ## 使用说明
 

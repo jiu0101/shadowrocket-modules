@@ -1,0 +1,19 @@
+name: "🌦 出门天气（Egern 原生版）"
+description: "每天 07:00 / 12:00 / 18:00 推送一次今日天气、体感、出门指数与未来几小时，Open-Meteo 数据，Egern 原生脚本"
+author: "Muse"
+
+# 每天 07:00、12:00、18:00 各推送一次, 位置默认 30.68, 120.61,
+# 可在模块的环境变量里改 LATITUDE / LONGITUDE。
+# 注意: 这是 Egern 原生 YAML 模块, 脚本用 export default + ctx.* API,
+# 和 Surge / 小火箭那版 WeatherNotify.js 不是同一份 (那版用的 $httpClient 在 Egern 原生脚本里没有)。
+
+scriptings:
+  - schedule:
+      name: "出门天气通知"
+      cron: "0 7,12,18 * * *"
+      script_url: "https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/EgernWeatherNotify.js"
+      update_interval: 86400
+      timeout: 30
+      env:
+        LATITUDE: "30.68"
+        LONGITUDE: "120.61"
