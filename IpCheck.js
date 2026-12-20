@@ -1,9 +1,9 @@
 /*
   节点 IP 检测 · 通知推送版 (Surge / Shadowrocket 通用 cron)
   检测当前代理出口 IP: 归属地、运营商、IP 类型、风险提示,
-  并抽查 ChatGPT / Netflix / Disney+ 能不能打开。
+  并抽查 ChatGPT / Netflix / Disney+ / YouTube 能不能打开。
   数据源: ip-api.com (免费, 无需 key, http 明文是免费版要求),
-  解锁抽查直接请求三家官网, 只看 HTTP 状态, 不登录。
+  解锁抽查直接请求四家官网, 只看 HTTP 状态, 不登录。
   参数(argument, 都可省略, 用 & 连接):
     icon=magnifyingglass  SF Symbol 图标
     color=#22C55E         图标颜色
@@ -30,6 +30,7 @@ const CHECKS = [
   { name: "ChatGPT", url: "https://chatgpt.com/" },
   { name: "Netflix", url: "https://www.netflix.com/title/80018499" },
   { name: "Disney+", url: "https://www.disneyplus.com/" },
+  { name: "YouTube", url: "https://www.youtube.com/" },
 ];
 
 function parseArgs(str) {
@@ -88,7 +89,7 @@ $httpClient.get({ url: IP_API, timeout: HTTP_TIMEOUT }, (error, response, data) 
       lines.push("⚠️ 当前是直连真实 IP（国内），没走代理，上面不是节点的检测结果");
     }
 
-    // 解锁抽查: 三个并行跑, 都回来再推送
+    // 解锁抽查: 四个并行跑, 都回来再推送
     const results = [];
     let finished = 0;
     CHECKS.forEach((c) => {
@@ -97,7 +98,7 @@ $httpClient.get({ url: IP_API, timeout: HTTP_TIMEOUT }, (error, response, data) 
         finished++;
         if (finished === CHECKS.length) {
           results.sort((a, b) => {
-            const order = ["ChatGPT", "Netflix", "Disney+"];
+            const order = ["ChatGPT", "Netflix", "Disney+", "YouTube"];
             return order.indexOf(a.split(" ")[0]) - order.indexOf(b.split(" ")[0]);
           });
           lines.push("🔓 解锁: " + results.join("　"));

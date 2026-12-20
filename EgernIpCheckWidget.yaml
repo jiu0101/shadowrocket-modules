@@ -1,5 +1,5 @@
 name: "🔍 节点 IP 检测小组件"
-description: "桌面 / 锁屏小组件，显示当前代理出口 IP、归属地、运营商、机房还是住宅、风险高低，以及 ChatGPT / Netflix / Disney+ 解锁；支持小/中/大尺寸和锁屏小组件，每 30 分钟刷新一次"
+description: "桌面 / 锁屏小组件，显示当前代理出口 IP、归属地、运营商、机房还是住宅、风险高低，以及 ChatGPT / Netflix / Disney+ / YouTube 解锁；支持小/中/大尺寸和锁屏小组件，每 30 分钟刷新一次"
 author: Muse
 scriptings:
 - generic:

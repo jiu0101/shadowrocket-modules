@@ -1,5 +1,5 @@
 name: "🔍 节点 IP 检测（Egern 原生版）"
-description: "每天 08:00 检测当前代理出口 IP 的归属地、运营商、类型与风险，并抽查 ChatGPT / Netflix / Disney+ 解锁；也可在 Egern 里手动运行随时测当前节点"
+description: "每天 08:00 检测当前代理出口 IP 的归属地、运营商、类型与风险，并抽查 ChatGPT / Netflix / Disney+ / YouTube 解锁；也可在 Egern 里手动运行随时测当前节点"
 author: Muse
 scriptings:
 - schedule:

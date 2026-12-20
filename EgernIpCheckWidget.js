@@ -2,9 +2,9 @@
   节点 IP 检测小组件 · Egern 原生版 (桌面 / 锁屏小组件)
   Egern 原生脚本: export default async function(ctx), 返回 Egern 小组件 JSON（type: 'widget'）。
   检测当前代理出口 IP: 归属地、运营商、IP 类型、风险,
-  并抽查 ChatGPT / Netflix / Disney+ 能不能打开。
+  并抽查 ChatGPT / Netflix / Disney+ / YouTube 能不能打开。
   数据源: ip-api.com (免费, 无需 key, http 明文是免费版要求),
-  解锁抽查直接请求三家官网, 只看 HTTP 状态, 不登录。
+  解锁抽查直接请求四家官网, 只看 HTTP 状态, 不登录。
   尺寸: accessory(锁屏) / systemSmall / systemMedium / systemLarge，按 ctx.widgetFamily 自动切换
   刷新: 每 30 分钟 (refreshAfter)
   注意: 检测的是小组件请求的出口, 请确认 Egern 已开启且走代理。
@@ -19,6 +19,7 @@ const CHECKS = [
   { name: "ChatGPT", url: "https://chatgpt.com/" },
   { name: "Netflix", url: "https://www.netflix.com/title/80018499" },
   { name: "Disney+", url: "https://www.disneyplus.com/" },
+  { name: "YouTube", url: "https://www.youtube.com/" },
 ];
 
 const T = { light: "#1C1C1E", dark: "#F2F2F7" };
