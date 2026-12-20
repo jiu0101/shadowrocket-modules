@@ -21,7 +21,8 @@ hostname = %APPEND%, gql.reddit.com, gql-fed.reddit.com
 [Script]
 
 # 去广告 + 列表标题翻译(原来 jq 的逻辑已原样移植到脚本里,见 RedditFeedTranslate.js)
-RedditFeedTranslate = type=http-response, pattern=^https?:\/\/gql(-fed)?\.reddit\.com, requires-body=true, script-path=https://cdn.jsdelivr.net/gh/jiu0101/shadowrocket-modules@main/RedditFeedTranslate.js, timeout=8
+# 调试版: script-path 钉死本次提交,保证拿到带通知诊断的新脚本(诊断完改回 @main)
+RedditFeedTranslate = type=http-response, pattern=^https?:\/\/gql(-fed)?\.reddit\.com, requires-body=true, script-path=https://cdn.jsdelivr.net/gh/jiu0101/shadowrocket-modules@661a5d6f621ae969eac0c0b2c8596a7fcbf02f6e/RedditFeedTranslate.js, timeout=8
 
 [Header Rewrite]
 
