@@ -1,0 +1,35 @@
+name: "🎨 Pixiv 图片小组件"
+description: "桌面 / 锁屏小组件，随机展示一张 Pixiv 插画，点一下打开原画页面；支持按标签筛选、全年龄/R18、换图间隔，每 30 分钟换一张"
+author: Muse
+env_schema:
+  TAG:
+    name: 内容 · 标签
+    description: "只看某个标签的图，如 初音ミク、原神、风景；中文、日文标签都行。留空 = 随机"
+    default_value: ""
+  R18:
+    name: 分级 · R18
+    description: "关 = 只看全年龄；开 = 只看 R18"
+    options:
+      - "false"
+      - "true"
+    default_value: "false"
+  INTERVAL:
+    name: 换图间隔（分钟）
+    description: "每隔多少分钟换一张新图。填 0 = 每次刷新都换新图。不填默认 30"
+    default_value: "30"
+  SHOW_INFO:
+    name: 显示 · 标题作者
+    description: "在图片左下角显示标题和作者"
+    options:
+      - "true"
+      - "false"
+    default_value: "true"
+scriptings:
+- generic:
+    name: pixivwdg
+    script_url: https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/EgernPixivWidget.js
+    update_interval: 86400
+    timeout: 30
+widgets:
+- name: pixivwdg
+  script_name: pixivwdg
