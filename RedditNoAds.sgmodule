@@ -1,0 +1,38 @@
+#!name=Reddit 去广告
+#!desc=过滤推广, 关 NSFW 提示, 自动开启翻译(JQ 版) — Egern 适配版
+#!category=xream
+
+# 原模块: QingRex/LoonKissSurge Surge/Official/Reddit 去广告.sgmodule
+# 改动(相对原版):
+# 1. {{{}}} 参数已按默认值填好(NSFW 提示关、自动翻译开到简体中文),不用再填参数
+# 2. 去掉了 force-http-engine-hosts, 那是 Surge 专属设置, Egern 导入时会忽略;
+#    Egern 的重写引擎在 MITM 下直接处理 HTTP/2 流量, 不用这行
+# 3. 其余原样: MITM 域名、jq 去广告、header 强制翻译
+# 想关翻译: 删掉下面 [Header Rewrite] 两行, 或者把 header-add 的值改掉
+# 注意: 模块要 Pro 才能用; 用之前先在 Egern 里生成自己的证书并信任, 开 HTTPS 解密
+
+[MITM]
+
+hostname = %APPEND%, gql.reddit.com, gql-fed.reddit.com
+
+[Body Rewrite]
+
+# walk(
+#   if type == "object" then
+#     (if .isNsfw == true then .isNsfw = false else . end)
+#     | (if .isNsfwMediaBlocked == true then .isNsfwMediaBlocked = false else . end)
+#     | (if .isNsfwContentShown == false then .isNsfwContentShown = true else . end)
+#     | (if (.commentsPageAds | type == "array") then (.commentsPageAds = []) else . end)
+#     | (if ( (.node | type == "object") and (.node.cells | type == "array") and (.node.cells | any(.__typename? == "AdMetadataCell" or .isAdPost? == true)) )
+#         then empty else . end)
+#     | (if (.node | type == "object") and (.node.adPayload | type == "object") then empty else . end)
+#     | (if .__typename == "AdPost" then empty else . end)
+#   else .
+# end)
+
+http-response-jq ^https?:\/\/gql(-fed)?\.reddit\.com 'walk( if type == "object" then (if .isNsfw == true then .isNsfw = false else . end) | (if .isNsfwMediaBlocked == true then .isNsfwMediaBlocked = false else . end) | (if .isNsfwContentShown == false then .isNsfwContentShown = true else . end) | (if (.commentsPageAds | type == "array") then (.commentsPageAds = []) else . end) | (if ( (.node | type == "object") and (.node.cells | type == "array") and (.node.cells | any(.__typename? == "AdMetadataCell" or .isAdPost? == true)) ) then empty else . end) | (if (.node | type == "object") and (.node.adPayload | type == "object") then empty else . end) | (if .__typename == "AdPost" then empty else . end) else . end)'
+
+[Header Rewrite]
+
+http-request ^https:\/\/gql(-fed)?\.reddit\.com\/ header-del x-reddit-translations
+http-request ^https:\/\/gql(-fed)?\.reddit\.com\/ header-add x-reddit-translations "enabled, seo, zh-hans"
