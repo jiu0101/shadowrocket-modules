@@ -1,0 +1,10 @@
+name: "📅 节假日倒计时通知（Egern 原生版）"
+description: "每天 07:00 推送一次节假日倒计时，纯本地计算不用联网；假期按国务院 2027 年放假安排（国办发明电〔2026〕10 号）"
+author: Muse
+scriptings:
+- schedule:
+    name: 节假日倒计时通知
+    cron: "0 7 * * *"
+    script_url: https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/EgernHolidayNotify.js
+    update_interval: 86400
+    timeout: 30
