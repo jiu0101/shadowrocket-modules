@@ -4,7 +4,7 @@ author: Muse
 scriptings:
 - generic:
     name: holidaywdg
-    script_url: https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/EgernHolidayWidget.js
+    script_url: https://raw.githubusercontent.com/yoo678/shadowrocket-modules/main/EgernHolidayWidget.js
     update_interval: 86400
     timeout: 30
 widgets:

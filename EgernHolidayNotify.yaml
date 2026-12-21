@@ -5,6 +5,6 @@ scriptings:
 - schedule:
     name: 节假日倒计时通知
     cron: "0 7 * * *"
-    script_url: https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/EgernHolidayNotify.js
+    script_url: https://raw.githubusercontent.com/yoo678/shadowrocket-modules/main/EgernHolidayNotify.js
     update_interval: 86400
     timeout: 30

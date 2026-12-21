@@ -4,7 +4,7 @@ author: Muse
 scriptings:
 - generic:
     name: stockwdg
-    script_url: https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/EgernStockWidget.js
+    script_url: https://raw.githubusercontent.com/yoo678/shadowrocket-modules/main/EgernStockWidget.js
     update_interval: 86400
     timeout: 30
 widgets:

@@ -5,6 +5,6 @@ scriptings:
 - schedule:
     name: 节点 IP 检测
     cron: "0 8 * * *"
-    script_url: https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/EgernIpCheck.js
+    script_url: https://raw.githubusercontent.com/yoo678/shadowrocket-modules/main/EgernIpCheck.js
     update_interval: 86400
     timeout: 30

@@ -7,4 +7,4 @@
 # 新台币不在欧洲央行参考价里, 加了也显示暂无。
 
 [Script]
-汇率通知 = type=cron,cronexp="0 8 * * *",wake-system=1,timeout=30,script-path=https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/ExchangeRateNotify.js,argument=icon=arrow.left.arrow.right&color=#22C55E
+汇率通知 = type=cron,cronexp="0 8 * * *",wake-system=1,timeout=30,script-path=https://raw.githubusercontent.com/yoo678/shadowrocket-modules/main/ExchangeRateNotify.js,argument=icon=arrow.left.arrow.right&color=#22C55E

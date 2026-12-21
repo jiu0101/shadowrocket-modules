@@ -8,4 +8,4 @@
 # 原面板 StockPanel.js / StockPanel.sgmodule 不动。
 
 [Script]
-美股行情通知 = type=cron,cronexp="0 8 * * *",wake-system=1,timeout=30,script-path=https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/StockNotify.js,argument=icon=chart.line.uptrend.xyaxis&color=#10B981
+美股行情通知 = type=cron,cronexp="0 8 * * *",wake-system=1,timeout=30,script-path=https://raw.githubusercontent.com/yoo678/shadowrocket-modules/main/StockNotify.js,argument=icon=chart.line.uptrend.xyaxis&color=#10B981

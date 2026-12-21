@@ -7,4 +7,4 @@
 # 原面板 PiscesPanel.js / PiscesPanel.sgmodule 不动。
 
 [Script]
-双鱼座今日运势通知 = type=cron,cronexp="0 8 * * *",wake-system=1,timeout=30,script-path=https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/PiscesNotify.js,argument=icon=moon.stars&color=#7C8CF8
+双鱼座今日运势通知 = type=cron,cronexp="0 8 * * *",wake-system=1,timeout=30,script-path=https://raw.githubusercontent.com/yoo678/shadowrocket-modules/main/PiscesNotify.js,argument=icon=moon.stars&color=#7C8CF8

@@ -6,4 +6,4 @@
 # 每天 08:00 自动检测一次, 手动运行: 在 Shadowrocket / Surge 的模块列表里点这条脚本运行即可。
 
 [Script]
-节点IP检测通知 = type=cron,cronexp="0 8 * * *",wake-system=1,timeout=60,script-path=https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/IpCheck.js,argument=icon=magnifyingglass&color=#22C55E
+节点IP检测通知 = type=cron,cronexp="0 8 * * *",wake-system=1,timeout=60,script-path=https://raw.githubusercontent.com/yoo678/shadowrocket-modules/main/IpCheck.js,argument=icon=magnifyingglass&color=#22C55E

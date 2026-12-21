@@ -8,4 +8,4 @@
 # 原面板 FishCalendarPanel.js / FishCalendarPanel.sgmodule 不动。
 
 [Script]
-摸鱼日历通知 = type=cron,cronexp="0 8 * * *",wake-system=1,timeout=30,script-path=https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/FishNotify.js,argument=off=18:00&icon=fish.fill&color=#0EA5E9
+摸鱼日历通知 = type=cron,cronexp="0 8 * * *",wake-system=1,timeout=30,script-path=https://raw.githubusercontent.com/yoo678/shadowrocket-modules/main/FishNotify.js,argument=off=18:00&icon=fish.fill&color=#0EA5E9

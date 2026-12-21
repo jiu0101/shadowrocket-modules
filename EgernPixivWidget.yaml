@@ -27,7 +27,7 @@ env_schema:
 scriptings:
 - generic:
     name: pixivwdg
-    script_url: https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/EgernPixivWidget.js
+    script_url: https://raw.githubusercontent.com/yoo678/shadowrocket-modules/main/EgernPixivWidget.js
     update_interval: 86400
     timeout: 30
 widgets:

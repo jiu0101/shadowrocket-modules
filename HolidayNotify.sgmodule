@@ -8,4 +8,4 @@
 # 原面板 HolidayPanel.js / HolidayPanel.sgmodule 不动。
 
 [Script]
-节假日倒计时通知 = type=cron,cronexp="0 8 * * *",wake-system=1,timeout=30,script-path=https://raw.githubusercontent.com/jiu0101/shadowrocket-modules/main/HolidayNotify.js,argument=icon=calendar&color=#F59E0B
+节假日倒计时通知 = type=cron,cronexp="0 8 * * *",wake-system=1,timeout=30,script-path=https://raw.githubusercontent.com/yoo678/shadowrocket-modules/main/HolidayNotify.js,argument=icon=calendar&color=#F59E0B
