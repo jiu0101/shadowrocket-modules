@@ -6,13 +6,17 @@
   https://api.open-meteo.com/v1/forecast
   https://air-quality-api.open-meteo.com/v1/air-quality
   尺寸: accessory(锁屏) / systemSmall / systemMedium / systemLarge，按 ctx.widgetFamily 自动切换
-  位置: 默认 30.68, 120.61 (嘉兴), 可在模块的环境变量里改 LATITUDE / LONGITUDE / CITY
+  位置: 默认 30.68, 120.61 (桐乡), 可在模块的环境变量里改 LATITUDE / LONGITUDE / CITY
   刷新: 每 30 分钟 (refreshAfter)
+  未来一小时降水: minutely_15 每 15 分钟一个点 (现在/15/30/45/60 分钟),
+  有雨时中尺寸用降水提示 + 强度条代替 7 天预报, 大尺寸在逐小时上方加一段降水提示。
+  注意: Open-Meteo 是 15 分钟一格, 没有苹果天气那种分钟级雷达,
+  临界的毛毛雨 (比如 0.1mm 那种) 可能报不出来, 明天中午那种 0.2mm 的能报出来。
 */
 
 const DEFAULT_LAT = "30.68";
 const DEFAULT_LON = "120.61";
-const DEFAULT_CITY = "嘉兴";
+const DEFAULT_CITY = "桐乡";
 
 // WMO 天气代码 -> [中文, SF Symbol, 颜色]
 const WMO = {
@@ -70,6 +74,69 @@ function aqiLevel(aqi) {
   return "严重污染";
 }
 
+// 未来一小时降水 (minutely_15, 每 15 分钟一个点)
+// 返回 { hasRain, alert, short, bar, maxProb, maxMm }
+function nextHourRain(minutely, curTime) {
+  const times = (minutely && minutely.time) || [];
+  if (!times.length) return null;
+  let start = 0;
+  for (let i = 0; i < times.length; i++) {
+    if (times[i] >= (curTime || "")) { start = i; break; }
+  }
+  const pts = [];
+  for (let i = start; i < Math.min(start + 5, times.length); i++) {
+    pts.push({
+      mm: Number((minutely.precipitation || [])[i]) || 0,
+      prob: Number((minutely.precipitation_probability || [])[i]) || 0,
+      code: Number((minutely.weather_code || [])[i]),
+    });
+  }
+  if (!pts.length) return null;
+  let maxMm = 0;
+  let maxProb = 0;
+  let worst = null;
+  for (const p of pts) {
+    maxMm = Math.max(maxMm, p.mm);
+    maxProb = Math.max(maxProb, p.prob);
+    if (p.mm > 0 && (worst == null || p.mm > worst.mm)) worst = p;
+  }
+  if (worst == null) {
+    // 没下出量, 看概率最高的那个点的天气代码
+    let best = pts[0];
+    for (const p of pts) if (p.prob > best.prob) best = p;
+    worst = best;
+  }
+  const code = worst.code;
+  let name = "小雨";
+  if ([51, 53, 55, 56, 57].indexOf(code) >= 0) name = "毛毛雨";
+  else if (code === 61) name = "小雨";
+  else if (code === 63) name = "中雨";
+  else if (code === 65) name = "大雨";
+  else if ([66, 67].indexOf(code) >= 0) name = "冻雨";
+  else if ([80, 81].indexOf(code) >= 0) name = "阵雨";
+  else if (code === 82) name = "暴雨";
+  else if ([71, 73, 75, 77, 85, 86].indexOf(code) >= 0) name = "雪";
+  else if ([95, 96, 99].indexOf(code) >= 0) name = "雷阵雨";
+  const hasRain = maxMm > 0 || maxProb >= 30;
+  const bar = pts.map((p) => {
+    if (p.mm <= 0) return "▁";
+    if (p.mm <= 0.05) return "▂";
+    if (p.mm <= 0.1) return "▃";
+    if (p.mm <= 0.2) return "▄";
+    if (p.mm <= 0.5) return "▅";
+    if (p.mm <= 1) return "▆";
+    return "▇";
+  }).join("　");
+  return {
+    hasRain,
+    alert: hasRain ? "未来一小时可能有" + name : "未来一小时无降水",
+    short: hasRain ? "可能" + name : "",
+    bar,
+    maxProb,
+    maxMm: Math.round(maxMm * 100) / 100,
+  };
+}
+
 const WEEK = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
 function weekOf(dateStr) {
   const d = new Date(dateStr + "T12:00:00");
@@ -87,6 +154,7 @@ function buildModel(data, city, aqi) {
   const cur = data.current || {};
   const daily = data.daily || {};
   const hourly = data.hourly || {};
+  const nextHour = nextHourRain(data.minutely_15, cur.time);
   const now = wmo(cur.weather_code);
   const days = [];
   const n = (daily.time || []).length;
@@ -128,6 +196,7 @@ function buildModel(data, city, aqi) {
     humidity: cur.relative_humidity_2m,
     wind: windDir(cur.wind_direction_10m) + " " + Math.round(cur.wind_speed_10m) + "km/h",
     pop: cur.precipitation_probability,
+    nextHour,
     aqi: aqi != null ? Math.round(aqi) : null,
     aqiText: aqi != null ? aqiLevel(aqi) : "",
     days,
@@ -202,7 +271,7 @@ function renderSmall(m) {
       {
         type: "stack", direction: "row", alignItems: "center",
         children: [
-          { type: "text", text: m.weather + "  体感 " + m.feels + "°", font: { size: 13 }, textColor: S, maxLines: 1 },
+          { type: "text", text: m.weather + (m.nextHour && m.nextHour.hasRain ? " · 1h" + m.nextHour.short : "") + "  体感 " + m.feels + "°", font: { size: 13 }, textColor: S, maxLines: 1 },
           { type: "spacer" },
         ],
       },
@@ -246,8 +315,33 @@ function infoLine(m) {
   };
 }
 
+// 未来一小时降水提示 + 强度条 (中尺寸有雨时代替 7 天预报, 大尺寸加在逐小时上方)
+function rainBlock(m) {
+  const r = m.nextHour;
+  if (!r) return { type: "spacer", length: 0 };
+  return {
+    type: "stack", direction: "column", gap: 2,
+    children: [
+      {
+        type: "stack", direction: "row", alignItems: "center",
+        children: [
+          { type: "image", src: "sf-symbol:cloud.rain.fill", width: 18, height: 18, color: "#4DA6F0" },
+          { type: "spacer", length: 6 },
+          { type: "text", text: r.alert + " · 最高 " + r.maxProb + "%", font: { size: 14, weight: "semibold" }, textColor: T, maxLines: 1 },
+        ],
+      },
+      { type: "text", text: "未来一小时降水强度", font: { size: 11 }, textColor: S, maxLines: 1 },
+      { type: "text", text: r.bar, font: { size: 16 }, textColor: T, maxLines: 1 },
+      { type: "text", text: "现在　　　　15分钟　　　　30分钟　　　　45分钟　　　　60分钟", font: { size: 10 }, textColor: S, maxLines: 1 },
+    ],
+  };
+}
+
 function renderMedium(m) {
   const today = m.days[0];
+  // 有雨时中尺寸显示降水提示 + 强度条 (跟苹果天气那个中尺寸一样), 代替 7 天预报;
+  // 没雨时照旧显示 7 天预报, 高度差不多, 不会溢出。
+  const body = (m.nextHour && m.nextHour.hasRain) ? rainBlock(m) : dayStrip(m, 7);
   return {
     type: "widget",
     padding: 10,
@@ -278,7 +372,7 @@ function renderMedium(m) {
           { type: "spacer" },
         ],
       },
-      dayStrip(m, 7),
+      body,
       infoLine(m),
     ],
   };
@@ -305,6 +399,7 @@ function renderLarge(m) {
       }
     : { type: "spacer", length: 0 };
   const med = renderMedium(m);
+  // 有雨时 renderMedium 里已经用降水提示代替了 7 天预报, 这里不再重复加。
   return {
     type: "widget",
     padding: 12,
@@ -346,6 +441,7 @@ export default async function (ctx) {
       "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,precipitation_probability" +
       "&hourly=temperature_2m,weather_code,precipitation_probability" +
       "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset" +
+      "&minutely_15=precipitation,precipitation_probability,weather_code&forecast_minutely_15=8" +
       "&timezone=auto&forecast_days=7";
     const aqiUrl =
       "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=" + lat + "&longitude=" + lon +
